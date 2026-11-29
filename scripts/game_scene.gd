@@ -4,14 +4,14 @@ class_name GameScene
 # PROPERTIES
 
 const TITLE_SCENE = preload("res://scenes/title.tscn")
+const LEVEL1_SCENE = preload("res://scenes/level_1.tscn")
 const LEVEL2_SCENE = preload("res://scenes/level_2.tscn")
 const LEVEL3_SCENE = preload("res://scenes/level_3.tscn")
 const PLAYER_SCENE = preload("res://scenes/player.tscn")
 const DRONE_SCENE = preload("res://scenes/drone.tscn")
 
-# Level Properties
+# Node Properties
 @onready var camera = $Camera2D
-@onready var level = $Level1
 @onready var enemies = $Enemies
 @onready var extras = $Extras
 @onready var powerup_manager = %PowerupManager
@@ -34,6 +34,8 @@ const DRONE_SCENE = preload("res://scenes/drone.tscn")
 var camera_base_offset: Vector2
 var shake_amount := 0.0
 
+# Level Properties
+var level: LevelBase
 var player: Player
 var drone1: Drone
 var drone2: Drone
@@ -43,8 +45,21 @@ var drone2: Drone
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var current_scene: PackedScene
+	
+	match GameState.current_level:
+		1:
+			current_scene = LEVEL1_SCENE
+		2:
+			current_scene = LEVEL2_SCENE
+		3:
+			current_scene = LEVEL3_SCENE
+		_:
+			push_error("GameScene: Invalid level: ", GameState.current_level)
+			current_scene = LEVEL1_SCENE
+	
 	setup_player()
-	setup_level()
+	setup_level(current_scene)
 
 
 func setup_player() -> void:
@@ -76,16 +91,24 @@ func setup_player() -> void:
 			drone2.unlock(Player.TRAIL_LENGTH * 2)
 
 
-func setup_level() -> void:
+func setup_level(scene: PackedScene) -> void:
+	if scene == null:
+		return
+	
+	level = scene.instantiate()
+	
 	level.boss_triggered.connect(approach_boss)
 	level.did_request_screen_shake.connect(start_screen_shake)
 	level.powerup_collected.connect(collect_powerup)
 	level.boss_defeated.connect(did_defeat_boss)
 	
+	add_child(level)
+	
 	camera_base_offset = camera.offset
 	level.setup(player, powerup_manager)
 	boss_name_label.text = "DESTROY\n" + level.boss_name
 	hud.change_icon(powerup_manager.bullet_type)
+	GameState.current_level = level.level_number
 	
 	await get_tree().create_timer(3.0).timeout
 	
@@ -197,26 +220,23 @@ func did_defeat_boss() -> void:
 		await hud.fade_to_white(2.0)
 		
 		if is_instance_valid(self):
-			next_level(LEVEL2_SCENE, true)
+			next_level(LEVEL2_SCENE)
 
 
-func next_level(scene: PackedScene, show_hud: bool) -> void:
+func next_level(scene: PackedScene) -> void:
 	if is_instance_valid(self):
 		remove_child(level)
 		level.queue_free()
-	
-	level = scene.instantiate()
-	level.should_show_hud = show_hud
-	add_child(level)
 	
 	# Cleanup for Next Level
 	stop_screen_shake()
 	hud.hide()
 	hud.remove_fade(0.0)
+	GameState.reset_checkpoints()
 	
 	# Setup for Next Level
 	setup_player()
-	setup_level()
+	setup_level(scene)
 
 
 func _fade_out_music(stream_player: AudioStreamPlayer, duration: float) -> void:

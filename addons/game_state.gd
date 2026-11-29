@@ -12,6 +12,7 @@ signal did_update_lives(total_lives: int)
 var audio_stream: AudioStreamPlayer
 var screen_size: Vector2
 
+var current_level: int = 1
 var high_score: int = 0
 var score: int = 0
 var lives: int = STARTING_LIVES
