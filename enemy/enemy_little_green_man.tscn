@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://djai2aslx2we0"]
+
+[ext_resource type="PackedScene" uid="uid://fjwwtk5o15ml" path="res://enemy/enemy.tscn" id="1_4og33"]
+[ext_resource type="Script" uid="uid://b1h0ckjr7pjqk" path="res://enemy/enemy_little_green_man.gd" id="2_1r4xe"]
+[ext_resource type="Texture2D" uid="uid://poxmh3ino4l4" path="res://assets/images/enemies_sprite.png" id="3_21doo"]
+
+[sub_resource type="Shader" id="Shader_r08ra"]
+code = "shader_type canvas_item;
+
+uniform vec3 key_color : source_color = vec3(0.0, 1.0, 0.0);
+uniform float threshold : hint_range(0.0, 1.0) = 0.2;
+uniform float smoothing : hint_range(0.0, 0.5) = 0.05;
+
+void fragment() {
+	vec4 color = texture(TEXTURE, UV);
+
+	float distance_to_green = distance(color.rgb, key_color);
+
+	color.a *= smoothstep(threshold, threshold + smoothing, distance_to_green);
+
+	COLOR = color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nst5j"]
+shader = SubResource("Shader_r08ra")
+shader_parameter/key_color = Color(0, 0.35686275, 0.35686275, 1)
+shader_parameter/threshold = 0.2
+shader_parameter/smoothing = 0.05
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wfov"]
+atlas = ExtResource("3_21doo")
+region = Rect2(14, 130, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vrcd0"]
+atlas = ExtResource("3_21doo")
+region = Rect2(31, 130, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja1j3"]
+atlas = ExtResource("3_21doo")
+region = Rect2(48, 130, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1r4xe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wfov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vrcd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja1j3")
+}],
+"loop": 1,
+"name": &"form_k",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7akuq"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f37bh"]
+
+[node name="EnemyLittleGreenMan" unique_id=240346529 instance=ExtResource("1_4og33")]
+script = ExtResource("2_1r4xe")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1785739266]
+material = SubResource("ShaderMaterial_nst5j")
+sprite_frames = SubResource("SpriteFrames_1r4xe")
+animation = &"form_k"
+autoplay = "form_k"
+frame_progress = 0.61219674
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1004384118]
+shape = SubResource("CircleShape2D_7akuq")
+
+[node name="CollisionShape2D" parent="Hurtbox" parent_id_path=PackedInt32Array(823796231) index="0" unique_id=1324163660]
+shape = SubResource("CircleShape2D_f37bh")

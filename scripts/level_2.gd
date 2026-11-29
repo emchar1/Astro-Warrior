@@ -4,6 +4,7 @@ extends LevelBase
 
 var spawn_form_i: Array[bool] = [false, false, false]
 var spawn_form_j: Array[bool] = [false, false, false, false]
+var spawn_form_k: Array[bool] = [false, false]
 
 
 # FUNCTIONS
@@ -87,3 +88,21 @@ func _spawn_enemies() -> void:
 			)
 			
 			await get_tree().create_timer(0.15).timeout
+	
+	# LITTLE GREEN MAN
+	
+	if checkpoint < 750 and position.y >= 750 and not spawn_form_k[0]:
+		spawn_form_k[0] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_K,
+			Vector2(0.0, -8.0)
+		)
+	
+	if checkpoint < 950 and position.y >= 950 and not spawn_form_k[1]:
+		spawn_form_k[1] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_K,
+			Vector2(0.0, -8.0)
+		)
