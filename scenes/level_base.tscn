@@ -248,6 +248,7 @@ texture = ExtResource("3_krm4r")
 0:10/animation_frame_4/duration = 1.0
 0:10/animation_frame_5/duration = 1.0
 0:10/0 = 0
+0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_krm4r"]
 physics_layer_0/collision_layer = 32
