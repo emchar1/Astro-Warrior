@@ -52,6 +52,26 @@ region = Rect2(48, 96, 16, 16)
 atlas = ExtResource("4_hbmxj")
 region = Rect2(64, 96, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbmxj"]
+atlas = ExtResource("4_hbmxj")
+region = Rect2(0, 224, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6smmu"]
+atlas = ExtResource("4_hbmxj")
+region = Rect2(16, 224, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l208b"]
+atlas = ExtResource("4_hbmxj")
+region = Rect2(32, 224, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvsvq"]
+atlas = ExtResource("4_hbmxj")
+region = Rect2(48, 224, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hpr0"]
+atlas = ExtResource("4_hbmxj")
+region = Rect2(64, 224, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_u3pco"]
 animations = [{
 "frames": [{
@@ -93,6 +113,26 @@ animations = [{
 "loop": 0,
 "name": &"tile",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbmxj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6smmu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l208b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dvsvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hpr0")
+}],
+"loop": 0,
+"name": &"tile_ass",
+"speed": 12.0
 }]
 
 [node name="Explosion" type="Node2D" unique_id=879220398]
@@ -102,7 +142,7 @@ script = ExtResource("1_2c2ah")
 texture_filter = 1
 material = SubResource("ShaderMaterial_lb7rc")
 sprite_frames = SubResource("SpriteFrames_u3pco")
-animation = &"actor"
+animation = &"tile_ass"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1547222449]
 stream = ExtResource("3_dm0jn")

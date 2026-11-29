@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://piw68va2a8bq"]
+[gd_scene format=4 uid="uid://piw68va2a8bq"]
 
 [ext_resource type="PackedScene" uid="uid://p8aq2aco01qd" path="res://scenes/level_base.tscn" id="1_3bmlt"]
 [ext_resource type="Script" uid="uid://1ewd7b8ggjtv" path="res://scripts/level_2.gd" id="2_jm1iu"]
@@ -7,8 +7,18 @@
 
 [node name="Level2" unique_id=1258516462 instance=ExtResource("1_3bmlt")]
 script = ExtResource("2_jm1iu")
+level_number = 2
 level_name = "ASTEROID"
 boss_name = "NEBIROS"
+
+[node name="Decor" parent="Map" parent_id_path=PackedInt32Array(1614914522) index="0" unique_id=387816722]
+tile_map_data = PackedByteArray("AAADAOn/AAAAAAgAAAAEAOn/AAAAAAgAAAAFAOn/AAAAAAgAAAAGAOn/AAAAAAgAAAAHAOn/AAAAAAgAAAAIAOn/AAAAAAgAAAAJAOn/AAAAAAgAAAAKAOn/AAAAAAgAAAALAOn/AAAAAAgAAAAMAOn/AAAAAAgAAAAEAOj/AAAAAAgAAAAFAOj/AAAAAAgAAAAGAOj/AAAAAAgAAAAHAOj/AAAAAAgAAAAIAOj/AAAAAAgAAAAJAOj/AAAAAAgAAAAKAOj/AAAAAAgAAAALAOj/AAAAAAgAAAAFAOf/AAAAAAgAAAAGAOf/AAAAAAgAAAAHAOf/AAAAAAgAAAAIAOf/AAAAAAgAAAAJAOf/AAAAAAgAAAAKAOf/AAAAAAgAAAAGAOb/AAAAAAgAAAAHAOb/AAAAAAgAAAAIAOb/AAAAAAgAAAAJAOb/AAAAAAgAAAAIAOX/AAABAAgAAAAJAOX/AAAAAA8AAAAIAOT/AAAAAAgAAAAJAOT/AAAAAAgAAAAOAOn/AAAFAAgAAAANAOn/AAAEAAkAAAAMAOj/AAAEAAkAAAANAOj/AAAFAAgAAAAMAOf/AAAFAAgAAAALAOb/AAAFAAgAAAALAOf/AAAEAAkAAAACAOn/AAAEAAkAAAADAOj/AAAEAAkAAAAEAOf/AAAEAAkAAAABAOn/AAAFAAkAAAACAOj/AAAFAAkAAAADAOf/AAAFAAkAAAAEAOb/AAAFAAkAAAAFAOb/AAAEAAkAAAAKAOb/AAAEAAkAAAAKAOX/AAAFAA4AAAAKAOT/AAAFAA4AAAAFAOX/AAAFAA4AABAFAOT/AAAFAA4AABAIAOP/AAAAAA8AAAAGAOP/AAAAAAgAAAAHAOP/AAAAAAgAAAAJAOP/AAAAAAgAAAAKAOP/AAAFAA4AAAAFAOP/AAAFAA4AADA=")
+
+[node name="Destructibles" parent="Map" parent_id_path=PackedInt32Array(1614914522) index="1" unique_id=1882694810]
+tile_map_data = PackedByteArray("AAAJAOX/AAAAAAwAAAAIAOP/AAAAAA0AAAA=")
+
+[node name="Walls" parent="Map" parent_id_path=PackedInt32Array(1614914522) index="2" unique_id=1733068862]
+tile_map_data = PackedByteArray("AAAGAOT/AAAAAAkAAAAHAOT/AAABAAkAAAAGAOX/AAACAAkAAAAHAOX/AAADAAkAAAA=")
 
 [node name="IntroAudioStreamPlayer" parent="." index="6" unique_id=663636324]
 stream = ExtResource("3_eqxsl")

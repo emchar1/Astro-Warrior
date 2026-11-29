@@ -56,6 +56,22 @@ func _physics_process(delta: float) -> void:
 	position.y -= delta * speed
 
 
+func _get_level() -> int:
+	var game_scene := get_parent().get_parent() as GameScene
+	
+	if not is_instance_valid(game_scene):
+		print("GameScene not valid")
+		return -1
+	
+	var level_base := game_scene.level as LevelBase
+	
+	if not is_instance_valid(level_base):
+		print("LevelBase not valid")
+		return -1
+	
+	return level_base.level_number
+
+
 func die() -> void:
 	if powerup_manager.bullet_type != Powerup.Type.LASER:
 		_disable_bullet()
@@ -98,7 +114,11 @@ func _on_body_shape_entered(
 		tilemap.call_deferred("erase_cell", tile_coords)
 		tilemap.add_child(explosion)
 		
-		explosion.type = Explosion.Type.TILE
+		match _get_level():
+			1: explosion.type = Explosion.Type.TILE
+			2: explosion.type = Explosion.Type.TILE_ASS
+			3: explosion.type = Explosion.Type.TILE_NEB
+		
 		explosion.activate(tilemap.map_to_local(tile_coords))
 		
 		powerup_manager.increment_powerup_count()

@@ -4,7 +4,7 @@ class_name Explosion
 # PROPERTIES
 
 enum Type {
-	ACTOR, TILE
+	ACTOR, TILE, TILE_ASS, TILE_NEB
 }
 
 const ACTOR_EXPLOSION_SFX = preload("res://assets/sounds/enemy_kill.ogg")
@@ -34,6 +34,9 @@ func activate(_position: Vector2, _scale: Vector2 = Vector2.ONE) -> void:
 			audio_stream.stream = ACTOR_EXPLOSION_SFX
 		Type.TILE:
 			anim_sprite.animation = "tile"
+			audio_stream.stream = TILE_EXPLOSION_SFX
+		Type.TILE_ASS:
+			anim_sprite.animation = "tile_ass"
 			audio_stream.stream = TILE_EXPLOSION_SFX
 	
 	show()

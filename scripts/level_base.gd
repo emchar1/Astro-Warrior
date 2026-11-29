@@ -8,6 +8,7 @@ signal did_request_screen_shake(shake_amount: float)
 signal boss_defeated
 signal powerup_collected(type: Powerup.Type)
 
+@export_range(1, 3) var level_number: int
 @export var level_name: String
 @export var boss_name: String
 @export var scroll_speed: float = 20.0
