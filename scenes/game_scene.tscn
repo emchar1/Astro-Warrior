@@ -28,10 +28,10 @@ anchor_mode = 0
 [node name="Level1" parent="." unique_id=1258516462 instance=ExtResource("2_bw6k5")]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1378577987]
-z_index = 20
+z_index = 10
 
 [node name="Extras" type="Node2D" parent="." unique_id=592610197]
-z_index = 25
+z_index = 20
 
 [node name="PowerupManager" type="Node" parent="." unique_id=2110457522]
 unique_name_in_owner = true

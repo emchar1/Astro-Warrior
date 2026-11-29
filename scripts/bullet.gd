@@ -149,7 +149,7 @@ func _add_powerup_label(tilemap: TileMapLayer, tile_coords: Vector2i):
 	var tween := create_tween()
 	var _speed := 0.8
 	
-	powerup_label.z_index = 5
+	powerup_label.z_index = 50
 	powerup_label.add_theme_font_override("font", powerup_font)
 	powerup_label.add_theme_constant_override("outline_size", 3)
 	

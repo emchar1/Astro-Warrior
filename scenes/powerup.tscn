@@ -95,7 +95,7 @@ shape = SubResource("CircleShape2D_u3pco")
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=453458889]
 
 [node name="StatusLabel" type="Label" parent="." unique_id=762190766]
-z_index = 2
+z_index = 40
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
