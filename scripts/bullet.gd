@@ -61,13 +61,13 @@ func _get_level() -> int:
 	
 	if not is_instance_valid(game_scene):
 		print("GameScene not valid")
-		return -1
+		return 0
 	
 	var level_base := game_scene.level as LevelBase
 	
 	if not is_instance_valid(level_base):
 		print("LevelBase not valid")
-		return -1
+		return 0
 	
 	return level_base.level_number
 
@@ -115,9 +115,15 @@ func _on_body_shape_entered(
 		tilemap.add_child(explosion)
 		
 		match _get_level():
-			1: explosion.type = Explosion.Type.TILE
-			2: explosion.type = Explosion.Type.TILE_ASS
-			3: explosion.type = Explosion.Type.TILE_NEB
+			1:
+				explosion.type = Explosion.Type.TILE
+			2:
+				explosion.type = Explosion.Type.TILE_ASS
+			3:
+				explosion.type = Explosion.Type.TILE_NEB
+			_:
+				print("Bullet._get_level() invalid level: ", _get_level())
+				explosion.type = Explosion.Type.TILE
 		
 		explosion.activate(tilemap.map_to_local(tile_coords))
 		

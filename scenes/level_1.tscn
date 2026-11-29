@@ -6,6 +6,7 @@
 
 [node name="Level1" unique_id=1258516462 instance=ExtResource("1_014kd")]
 script = ExtResource("2_bswci")
+level_number = 1
 level_name = "GALAXY"
 boss_name = "ZANONI"
 checkpoint_mid = 1200.0
