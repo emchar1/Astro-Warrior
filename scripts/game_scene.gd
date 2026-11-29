@@ -220,7 +220,20 @@ func did_defeat_boss() -> void:
 		await hud.fade_to_white(2.0)
 		
 		if is_instance_valid(self):
-			next_level(LEVEL2_SCENE)
+			var next_scene: PackedScene
+			
+			match GameState.current_level:
+				1:
+					next_scene = LEVEL2_SCENE
+				2:
+					next_scene = LEVEL3_SCENE
+				3:
+					next_scene = LEVEL1_SCENE
+				_:
+					push_error("GS: Invalid level! ", GameState.current_level)
+					next_scene = LEVEL1_SCENE
+			
+			next_level(next_scene)
 
 
 func next_level(scene: PackedScene) -> void:
