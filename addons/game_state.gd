@@ -3,6 +3,7 @@ extends Node
 # PROPERTIES
 
 const STARTING_LIVES = 2
+const MIN_SPEED = 80.0
 const EXTRA_LIVES_SFX = preload("res://assets/sounds/unused.ogg")
 
 signal did_update_score(total_score: int)
@@ -14,7 +15,7 @@ var screen_size: Vector2
 var high_score: int = 0
 var score: int = 0
 var lives: int = STARTING_LIVES
-var player_speed: float = 80.0
+var player_speed: float = MIN_SPEED
 var powerup_count: int = 0
 
 var checkpoint_mid_reached: bool = false
@@ -90,6 +91,10 @@ func update_lives(lives_to_add: int) -> void:
 
 func increase_player_speed(amount: float) -> void:
 	player_speed += amount
+
+
+func reset_player_speed() -> void:
+	player_speed = MIN_SPEED
 
 
 func reset_all() -> void:

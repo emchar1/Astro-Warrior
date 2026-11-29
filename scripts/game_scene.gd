@@ -128,6 +128,7 @@ func player_did_die() -> void:
 	
 	GameState.update_lives(-1)
 	GameState.powerup_count = 0
+	GameState.reset_player_speed()
 	
 	if GameState.lives >= 0:
 		var main := get_parent() as Main
