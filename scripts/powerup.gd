@@ -128,6 +128,6 @@ func _on_flash_timer_timeout() -> void:
 	is_flashing = !is_flashing
 	
 	if is_flashing:
-		anim_sprite.modulate = Color.MAGENTA.lightened(0.4)
+		anim_sprite.modulate = Color.GREEN.lightened(0.2)
 	else:
 		anim_sprite.modulate = Color.WHITE
