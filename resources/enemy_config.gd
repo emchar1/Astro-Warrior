@@ -16,7 +16,8 @@ enum Type {
 	FORM_I, # Asteroid
 	FORM_J, # Icicles
 	FORM_K, # Little Green Man
-	FORM_L, # Visage
+	FORM_LA, FORM_LB, FORM_LC, FORM_LD, # Visage
+	FORM_LE, FORM_LF, FORM_LG, FORM_LH, # Visage2
 }
 
 enum TypeReadable {
@@ -58,7 +59,8 @@ static func get_type_readable(_type: Type) -> TypeReadable:
 			type_readable = TypeReadable.ICICLES
 		Type.FORM_K:
 			type_readable = TypeReadable.LITTLE_GREEN_MAN
-		Type.FORM_L:
+		Type.FORM_LA, Type.FORM_LB, Type.FORM_LC, Type.FORM_LD, \
+		Type.FORM_LE, Type.FORM_LF, Type.FORM_LG, Type.FORM_LH:
 			type_readable = TypeReadable.VISAGE
 	
 	return type_readable
@@ -96,7 +98,8 @@ static func get_anim_name(_type: Type) -> String:
 			anim_name = "form_j"
 		Type.FORM_K:
 			anim_name = "form_k"
-		Type.FORM_L:
+		Type.FORM_LA, Type.FORM_LB, Type.FORM_LC, Type.FORM_LD, \
+		Type.FORM_LE, Type.FORM_LF, Type.FORM_LG, Type.FORM_LH:
 			anim_name = "form_l"
 	
 	return anim_name

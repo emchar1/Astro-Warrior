@@ -5,7 +5,10 @@ extends LevelBase
 var spawn_form_i: Array[bool] = [false, false, false]
 var spawn_form_j: Array[bool] = [false, false, false, false]
 var spawn_form_k: Array[bool] = [false, false]
-var spawn_form_l: Array[bool] = [false]
+var spawn_form_l: Array[bool] = [
+	false, false, false, false,
+	false, false, false, false
+]
 
 
 # FUNCTIONS
@@ -104,6 +107,14 @@ func _spawn_enemies() -> void:
 		spawn_form_l[0] = true
 		
 		_spawn_enemy_helper(
-			EnemyConfig.Type.FORM_L,
-			Vector2(GameState.screen_size.x / 4, -8.0)
+			EnemyConfig.Type.FORM_LA,
+			Vector2(0.0, -8.0)
+		)
+	
+	if checkpoint < 900 and position.y >= 900 and not spawn_form_l[1]:
+		spawn_form_l[1] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_LA,
+			Vector2(0.0, -8.0)
 		)
