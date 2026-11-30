@@ -5,7 +5,7 @@ class_name EnemyLittleGreenMan
 
 const SCREEN_MARGIN = 20.0
 const BOUNCE_SPEED_COEFFICIENT = 2.0
-const MAX_BOUNCES = 3
+const MAX_BOUNCES = 4
 const MAX_BULLETS = 6
 const ENEMY_BULLET = preload("res://scenes/enemy_bullet.tscn")
 
