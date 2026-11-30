@@ -116,6 +116,12 @@ texture = ExtResource("3_krm4r")
 0:15/0 = 0
 1:15/0 = 0
 4:1/0 = 0
+0:16/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+4:16/0 = 0
+5:16/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_u3pco"]
 sources/0 = SubResource("TileSetAtlasSource_8n3nq")
@@ -249,6 +255,12 @@ texture = ExtResource("3_krm4r")
 0:10/animation_frame_5/duration = 1.0
 0:10/0 = 0
 0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:16/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+4:16/0 = 0
+5:16/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_krm4r"]
 physics_layer_0/collision_layer = 32
@@ -367,6 +379,12 @@ texture = ExtResource("3_krm4r")
 5:0/0 = 0
 5:1/0 = 0
 4:1/0 = 0
+0:16/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+4:16/0 = 0
+5:16/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_bswci"]
 physics_layer_0/collision_layer = 32
