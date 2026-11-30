@@ -82,17 +82,16 @@ func _spawn_enemies() -> void:
 	if checkpoint < 650 and position.y >= 650 and not spawn_form_j[3]:
 		spawn_form_j[3] = true
 		
-		for i in randi_range(15, 20):
+		for i in randi_range(5, 10):
 			_spawn_enemy_helper(
 				EnemyConfig.Type.FORM_J,
 				Vector2(randf_range(16.0, GameState.screen_size.x - 16.0), -8.0)
 			)
 			
-			await get_tree().create_timer(0.15).timeout
+			await get_tree().create_timer(0.25).timeout
 	
 	# LITTLE GREEN MAN
-	
-	if checkpoint < 750 and position.y >= 750 and not spawn_form_k[0]:
+	if checkpoint < 700 and position.y >= 700 and not spawn_form_k[0]:
 		spawn_form_k[0] = true
 		
 		_spawn_enemy_helper(
@@ -100,7 +99,8 @@ func _spawn_enemies() -> void:
 			Vector2(0.0, -8.0)
 		)
 	
-	if checkpoint < 950 and position.y >= 950 and not spawn_form_l[0]:
+	# VISAGE
+	if checkpoint < 850 and position.y >= 850 and not spawn_form_l[0]:
 		spawn_form_l[0] = true
 		
 		_spawn_enemy_helper(
