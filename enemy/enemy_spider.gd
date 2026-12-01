@@ -55,4 +55,3 @@ func _spawn_clones() -> void:
 		
 		clone.position.x += 32.0 * (mult + 1) * (-1 if i > 2 else 1)
 		clone.position.y += 16.0 * (mult + 1)
-	pass

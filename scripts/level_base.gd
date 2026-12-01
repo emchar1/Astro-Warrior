@@ -173,6 +173,8 @@ func _spawn_enemy_helper(type: EnemyConfig.Type, pos: Vector2) -> void:
 			enemy_class = EnemyVisage.new()
 		EnemyConfig.TypeReadable.SPIDER:
 			enemy_class = EnemySpider.new()
+		EnemyConfig.TypeReadable.CHAINLINK:
+			enemy_class = EnemyChainlink.new()
 		_:
 			push_error("Missing type: LevelBase.spawn_enemy_helper(): ", type)
 			return

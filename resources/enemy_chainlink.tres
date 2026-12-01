@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyConfig" format=3 uid="uid://brbcian33mq2t"]
+
+[ext_resource type="Script" uid="uid://d3vykss4k8ng6" path="res://resources/enemy_config.gd" id="1_xia2o"]
+
+[resource]
+script = ExtResource("1_xia2o")
+type = 32
+speed = 100.0
+score = 100
+metadata/_custom_type_script = "uid://d3vykss4k8ng6"
