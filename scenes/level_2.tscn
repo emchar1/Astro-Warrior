@@ -10,7 +10,7 @@ script = ExtResource("2_jm1iu")
 level_number = 2
 level_name = "ASTEROID"
 boss_name = "NEBIROS"
-checkpoint_mid = 1575.0
+checkpoint_mid = 1550.0
 checkpoint_boss = 1800.0
 boss_fight = 1850.0
 

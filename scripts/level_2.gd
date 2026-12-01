@@ -2,14 +2,17 @@ extends LevelBase
 
 # PROPERTIES
 
-var spawn_form_i: Array[bool] = [false, false, false]
+var spawn_form_i: Array[bool] = [
+	false, false, false,
+	false, false, false, false
+]
 var spawn_form_j: Array[bool] = [false, false, false, false]
 var spawn_form_k: Array[bool] = [false, false]
 var spawn_form_l: Array[bool] = [
 	false, false, false, false,
 	false, false, false, false
 ]
-var spawn_form_m: Array[bool] = [false, false]
+var spawn_form_m: Array[bool] = [false, false, false, false]
 var spawn_form_n: Array[bool] = [false, false, false, false]
 
 
@@ -163,7 +166,7 @@ func _spawn_enemies() -> void:
 			Vector2(GameState.screen_size.x / 2, -8.0)
 		)
 	
-	if checkpoint < 1420 and position.y >= 1420 and not spawn_form_n[1]:
+	if checkpoint < 1410 and position.y >= 1410 and not spawn_form_n[1]:
 		spawn_form_n[1] = true
 		
 		_spawn_enemy_helper(
@@ -171,7 +174,7 @@ func _spawn_enemies() -> void:
 			Vector2(GameState.screen_size.x / 2, -8.0)
 		)
 	
-	if checkpoint < 1490 and position.y >= 1490 and not spawn_form_n[2]:
+	if checkpoint < 1470 and position.y >= 1470 and not spawn_form_n[2]:
 		spawn_form_n[2] = true
 		
 		_spawn_enemy_helper(
@@ -179,7 +182,7 @@ func _spawn_enemies() -> void:
 			Vector2(GameState.screen_size.x / 2, -8.0)
 		)
 	
-	if checkpoint < 1560 and position.y >= 1560 and not spawn_form_n[3]:
+	if checkpoint < 1530 and position.y >= 1530 and not spawn_form_n[3]:
 		spawn_form_n[3] = true
 		
 		_spawn_enemy_helper(
@@ -187,4 +190,66 @@ func _spawn_enemies() -> void:
 			Vector2(GameState.screen_size.x / 2, -8.0)
 		)
 	
-	# MID-CHECKPOINT - 1575
+	# MID-CHECKPOINT - 1550
+	
+	# ASTEROIDS
+	if checkpoint < 1625 and position.y >= 1625 and not spawn_form_i[3]:
+		spawn_form_i[3] = true
+		
+		for i in range(15):
+			_spawn_enemy_helper(
+				EnemyConfig.Type.FORM_I,
+				Vector2(randf_range(0, GameState.screen_size.x), -8.0)
+			)
+			
+			await get_tree().create_timer(0.15).timeout
+	
+	if checkpoint < 1700 and position.y >= 1700 and not spawn_form_i[4]:
+		spawn_form_i[4] = true
+		
+		for i in range(15):
+			_spawn_enemy_helper(
+				EnemyConfig.Type.FORM_I,
+				Vector2(randf_range(0, GameState.screen_size.x), -8.0)
+			)
+			
+			await get_tree().create_timer(0.15).timeout
+	
+	if checkpoint < 1775 and position.y >= 1775 and not spawn_form_i[5]:
+		spawn_form_i[5] = true
+		
+		for i in range(15):
+			_spawn_enemy_helper(
+				EnemyConfig.Type.FORM_I,
+				Vector2(randf_range(0, GameState.screen_size.x), -8.0)
+			)
+			
+			await get_tree().create_timer(0.15).timeout
+	
+	if checkpoint < 1850 and position.y >= 1850 and not spawn_form_i[6]:
+		spawn_form_i[6] = true
+		
+		for i in range(15):
+			_spawn_enemy_helper(
+				EnemyConfig.Type.FORM_I,
+				Vector2(randf_range(0, GameState.screen_size.x), -8.0)
+			)
+			
+			await get_tree().create_timer(0.15).timeout
+	
+	# SPIDERS
+	if checkpoint < 1900 and position.y >= 1900 and not spawn_form_m[2]:
+		spawn_form_m[2] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_M,
+			Vector2(GameState.screen_size.x / 2, -64.0)
+		)
+	
+	if checkpoint < 2000 and position.y >= 2000 and not spawn_form_m[3]:
+		spawn_form_m[3] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_M,
+			Vector2(GameState.screen_size.x / 2, -64.0)
+		)
