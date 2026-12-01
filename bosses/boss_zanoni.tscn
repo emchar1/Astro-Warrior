@@ -52,9 +52,6 @@ texture = SubResource("AtlasTexture_mvyiy")
 [node name="CollisionShape2D" parent="Hurtboxes/BossShield" index="1" unique_id=1813738783]
 position = Vector2(-16, 7)
 
-[node name="VisibleOnScreenNotifier2D" parent="Hurtboxes/BossShield" index="2" unique_id=1440617596]
-rect = Rect2(-26, -3, 20, 20)
-
 [node name="BossShield2" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="1" unique_id=1422256743 instance=ExtResource("4_xeqld")]
 hp = 30.0
 
@@ -63,9 +60,6 @@ texture = SubResource("AtlasTexture_go8bv")
 
 [node name="CollisionShape2D" parent="Hurtboxes/BossShield2" index="1" unique_id=1813738783]
 position = Vector2(16, 7)
-
-[node name="VisibleOnScreenNotifier2D" parent="Hurtboxes/BossShield2" index="2" unique_id=1440617596]
-rect = Rect2(6, -3, 20, 20)
 
 [node name="BossShield3" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="2" unique_id=1020749872 instance=ExtResource("4_xeqld")]
 hp = 35.0
@@ -76,9 +70,6 @@ texture = SubResource("AtlasTexture_biblo")
 [node name="CollisionShape2D" parent="Hurtboxes/BossShield3" index="1" unique_id=1813738783]
 position = Vector2(-16, -9)
 
-[node name="VisibleOnScreenNotifier2D" parent="Hurtboxes/BossShield3" index="2" unique_id=1440617596]
-rect = Rect2(-26, -19, 20, 20)
-
 [node name="BossShield4" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="3" unique_id=122718186 instance=ExtResource("4_xeqld")]
 hp = 35.0
 
@@ -87,9 +78,6 @@ texture = SubResource("AtlasTexture_xeqld")
 
 [node name="CollisionShape2D" parent="Hurtboxes/BossShield4" index="1" unique_id=1813738783]
 position = Vector2(16, -9)
-
-[node name="VisibleOnScreenNotifier2D" parent="Hurtboxes/BossShield4" index="2" unique_id=1440617596]
-rect = Rect2(6, -19, 20, 20)
 
 [node name="BossShield5" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="4" unique_id=192256379 instance=ExtResource("4_xeqld")]
 hp = 65.0
@@ -100,9 +88,6 @@ texture = SubResource("AtlasTexture_ay8bm")
 [node name="CollisionShape2D" parent="Hurtboxes/BossShield5" index="1" unique_id=1813738783]
 position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_o4k2w")
-
-[node name="VisibleOnScreenNotifier2D" parent="Hurtboxes/BossShield5" index="2" unique_id=1440617596]
-rect = Rect2(-10, -23, 20, 20)
 
 [node name="AttackTimer" type="Timer" parent="." index="4" unique_id=232609025]
 autostart = true
