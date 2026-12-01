@@ -38,14 +38,11 @@ func _ready() -> void:
 				initial_position.x = screen_width * 1/5
 			EnemyConfig.Type.FORM_LD:
 				initial_position.x = screen_width * 1/3
-			EnemyConfig.Type.FORM_LE:
-				pass
-			EnemyConfig.Type.FORM_LF:
-				pass
-			EnemyConfig.Type.FORM_LG:
-				pass
-			EnemyConfig.Type.FORM_LH:
-				pass
+			EnemyConfig.Type.FORM_LE, EnemyConfig.Type.FORM_LG:
+				initial_position.x = screen_width * 2/5
+				should_move_right = false
+			EnemyConfig.Type.FORM_LF, EnemyConfig.Type.FORM_LH:
+				initial_position.x = screen_width * 2/5 - clone_offset.x
 		
 		position = initial_position
 		_spawn_clones()
@@ -123,14 +120,23 @@ func _spawn_clones() -> void:
 				elif i == 2:
 					clone.position.x += screen_width * 1/3
 					clone.should_move_right = false
-			EnemyConfig.Type.FORM_LE:
-				pass
-			EnemyConfig.Type.FORM_LF:
-				pass
-			EnemyConfig.Type.FORM_LG:
-				pass
-			EnemyConfig.Type.FORM_LH:
-				pass
+			EnemyConfig.Type.FORM_LE, EnemyConfig.Type.FORM_LG:
+				if i == 0:
+					clone.position.x += screen_width * 1/5
+				elif i == 1:
+					clone.position.x -= clone_offset.x
+				elif i == 2:
+					clone.position.x += screen_width * 1/5 + clone_offset.x
+					clone.should_move_right = false
+			EnemyConfig.Type.FORM_LF, EnemyConfig.Type.FORM_LH:
+				if i == 0:
+					clone.position.x += screen_width * 1/5 + 2 * clone_offset.x
+					clone.should_move_right = false
+				elif i == 1:
+					clone.position.x += clone_offset.x
+					clone.should_move_right = false
+				elif i == 2:
+					clone.position.x += screen_width * 1/5 + clone_offset.x
 		
 		clone.initial_position = clone.position
 		clones.append(clone)

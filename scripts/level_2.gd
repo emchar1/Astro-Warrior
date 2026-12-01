@@ -312,7 +312,7 @@ func _spawn_enemies() -> void:
 		spawn_form_l[4] = true
 		
 		_spawn_enemy_helper(
-			EnemyConfig.Type.FORM_LA,
+			EnemyConfig.Type.FORM_LE,
 			Vector2(0.0, -8.0)
 		)
 	
@@ -320,7 +320,7 @@ func _spawn_enemies() -> void:
 		spawn_form_l[5] = true
 		
 		_spawn_enemy_helper(
-			EnemyConfig.Type.FORM_LB,
+			EnemyConfig.Type.FORM_LF,
 			Vector2(0.0, -8.0)
 		)
 	
@@ -328,7 +328,7 @@ func _spawn_enemies() -> void:
 		spawn_form_l[6] = true
 		
 		_spawn_enemy_helper(
-			EnemyConfig.Type.FORM_LC,
+			EnemyConfig.Type.FORM_LG,
 			Vector2(0.0, -8.0)
 		)
 	
@@ -336,7 +336,7 @@ func _spawn_enemies() -> void:
 		spawn_form_l[7] = true
 		
 		_spawn_enemy_helper(
-			EnemyConfig.Type.FORM_LD,
+			EnemyConfig.Type.FORM_LH,
 			Vector2(0.0, -8.0)
 		)
 	
