@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b54ixld3qf3vx"]
+
+[ext_resource type="PackedScene" uid="uid://b52uklps2pktk" path="res://bosses/boss.tscn" id="1_18wbl"]
+[ext_resource type="Script" uid="uid://bfkt6j52ay7w4" path="res://bosses/boss_nebiros.gd" id="2_xq4l7"]
+
+[node name="BossNebiros" unique_id=1796992530 instance=ExtResource("1_18wbl")]
+script = ExtResource("2_xq4l7")

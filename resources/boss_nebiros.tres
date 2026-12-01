@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BossConfig" format=3 uid="uid://cj181xspvyced"]
+
+[ext_resource type="Script" uid="uid://kli4gaa8yim7" path="res://resources/boss_config.gd" id="1_q7cwb"]
+
+[resource]
+script = ExtResource("1_q7cwb")
+type = 1
+speed = 50.0
+score = 20000
+metadata/_custom_type_script = "uid://kli4gaa8yim7"
