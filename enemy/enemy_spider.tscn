@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dloncse034ka1"]
+
+[ext_resource type="PackedScene" uid="uid://fjwwtk5o15ml" path="res://enemy/enemy.tscn" id="1_llf4j"]
+[ext_resource type="Script" uid="uid://pvgb8vcy0qfs" path="res://enemy/enemy_spider.gd" id="2_ufor6"]
+[ext_resource type="Texture2D" uid="uid://poxmh3ino4l4" path="res://assets/images/enemies_sprite.png" id="3_hiu3p"]
+
+[sub_resource type="Shader" id="Shader_vfd05"]
+code = "shader_type canvas_item;
+
+uniform vec3 key_color : source_color = vec3(0.0, 1.0, 0.0);
+uniform float threshold : hint_range(0.0, 1.0) = 0.2;
+uniform float smoothing : hint_range(0.0, 0.5) = 0.05;
+
+void fragment() {
+	vec4 color = texture(TEXTURE, UV);
+
+	float distance_to_green = distance(color.rgb, key_color);
+
+	color.a *= smoothstep(threshold, threshold + smoothing, distance_to_green);
+
+	COLOR = color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ycyue"]
+shader = SubResource("Shader_vfd05")
+shader_parameter/key_color = Color(0, 0.35686275, 0.35686275, 1)
+shader_parameter/threshold = 0.2
+shader_parameter/smoothing = 0.05
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ophgm"]
+atlas = ExtResource("3_hiu3p")
+region = Rect2(15, 167, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12fic"]
+atlas = ExtResource("3_hiu3p")
+region = Rect2(32, 167, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pcq7"]
+atlas = ExtResource("3_hiu3p")
+region = Rect2(49, 167, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nupot"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ophgm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12fic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pcq7")
+}],
+"loop": 1,
+"name": &"form_m",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2i87o"]
+radius = 12.0
+
+[node name="EnemySpider" unique_id=240346529 instance=ExtResource("1_llf4j")]
+script = ExtResource("2_ufor6")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1785739266]
+material = SubResource("ShaderMaterial_ycyue")
+sprite_frames = SubResource("SpriteFrames_nupot")
+animation = &"form_m"
+frame_progress = 0.25468594
+
+[node name="CollisionShape2D" parent="Hurtbox" parent_id_path=PackedInt32Array(823796231) index="0" unique_id=1324163660]
+shape = SubResource("CircleShape2D_2i87o")
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="3" unique_id=1410581220]
+rect = Rect2(-12, -12, 24, 24)

@@ -171,8 +171,10 @@ func _spawn_enemy_helper(type: EnemyConfig.Type, pos: Vector2) -> void:
 			enemy_class = EnemyLittleGreenMan.new()
 		EnemyConfig.TypeReadable.VISAGE:
 			enemy_class = EnemyVisage.new()
+		EnemyConfig.TypeReadable.SPIDER:
+			enemy_class = EnemySpider.new()
 		_:
-			print("Missing type in LevelBase._spawn_enemy_helper(): ", type)
+			push_error("Missing type: LevelBase.spawn_enemy_helper(): ", type)
 			return
 	
 	enemy = enemy_class.scene.instantiate() as Enemy

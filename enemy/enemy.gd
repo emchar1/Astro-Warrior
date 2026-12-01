@@ -48,8 +48,7 @@ func setup() -> void:
 # HELPER FUNCTIONS
 
 func _move(_delta: float) -> void:
-	# You should override this function with specific enemy move implementation
-	pass
+	velocity.y = enemy_config.speed
 
 
 func _die() -> void:

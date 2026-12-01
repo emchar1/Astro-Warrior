@@ -9,6 +9,7 @@ var spawn_form_l: Array[bool] = [
 	false, false, false, false,
 	false, false, false, false
 ]
+var spawn_form_m: Array[bool] = [false, false]
 
 
 # FUNCTIONS
@@ -133,4 +134,21 @@ func _spawn_enemies() -> void:
 		_spawn_enemy_helper(
 			EnemyConfig.Type.FORM_LD,
 			Vector2(0.0, -8.0)
+		)
+	
+	# SPIDERS
+	if checkpoint < 1100 and position.y >= 1100 and not spawn_form_m[0]:
+		spawn_form_m[0] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_M,
+			Vector2(GameState.screen_size.x / 2, -64.0)
+		)
+	
+	if checkpoint < 1200 and position.y >= 1200 and not spawn_form_m[1]:
+		spawn_form_m[1] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_M,
+			Vector2(GameState.screen_size.x / 2, -64.0)
 		)
