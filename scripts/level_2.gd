@@ -473,3 +473,9 @@ func _spawn_enemies() -> void:
 			)
 			
 			await get_tree().create_timer(0.25).timeout
+	
+	# BOSS FIGHT
+	if position.y >= boss_fight and not did_trigger_boss:
+		did_trigger_boss = true
+		_spawn_boss_helper(BossConfig.Type.ZANONI)
+		boss_triggered.emit()
