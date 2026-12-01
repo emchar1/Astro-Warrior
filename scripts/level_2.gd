@@ -118,3 +118,11 @@ func _spawn_enemies() -> void:
 			EnemyConfig.Type.FORM_LA,
 			Vector2(0.0, -8.0)
 		)
+	
+	if checkpoint < 950 and position.y >= 950 and not spawn_form_l[2]:
+		spawn_form_l[2] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_LC,
+			Vector2(0.0, -8.0)
+		)
