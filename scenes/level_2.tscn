@@ -18,6 +18,9 @@ boss_fight = 3900.0
 colors = Array[Color]([Color(1, 0.8235294, 0.54509807, 1), Color(0.91764706, 0.39607844, 0.70980394, 1), Color(0.75, 0.75, 1, 1), Color(0.4, 0.16078432, 0.56078434, 1)])
 height = 3750.0
 
+[node name="StarfieldBoss" parent="." index="2" unique_id=1253722794]
+position = Vector2(0, -3690)
+
 [node name="StarfieldEscape" parent="." index="3" unique_id=1462800455]
 position = Vector2(0, -3960)
 
