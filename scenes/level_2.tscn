@@ -10,9 +10,9 @@ script = ExtResource("2_jm1iu")
 level_number = 2
 level_name = "ASTEROID"
 boss_name = "NEBIROS"
-checkpoint_mid = 400.0
-checkpoint_boss = 800.0
-boss_fight = 850.0
+checkpoint_mid = 1575.0
+checkpoint_boss = 1800.0
+boss_fight = 1850.0
 
 [node name="Starfield" parent="." index="1" unique_id=40263792]
 colors = Array[Color]([Color(1, 0.8235294, 0.54509807, 1), Color(0.91764706, 0.39607844, 0.70980394, 1), Color(0.75, 0.75, 1, 1), Color(0.4, 0.16078432, 0.56078434, 1)])

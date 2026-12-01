@@ -10,7 +10,7 @@ var spawn_form_l: Array[bool] = [
 	false, false, false, false
 ]
 var spawn_form_m: Array[bool] = [false, false]
-var spawn_form_n: Array[bool] = [false, false]
+var spawn_form_n: Array[bool] = [false, false, false, false]
 
 
 # FUNCTIONS
@@ -155,7 +155,7 @@ func _spawn_enemies() -> void:
 		)
 	
 	# CHAINLINKS
-	if checkpoint < 1370 and position.y >= 1370 and not spawn_form_n[0]:
+	if checkpoint < 1350 and position.y >= 1350 and not spawn_form_n[0]:
 		spawn_form_n[0] = true
 		
 		_spawn_enemy_helper(
@@ -163,10 +163,28 @@ func _spawn_enemies() -> void:
 			Vector2(GameState.screen_size.x / 2, -8.0)
 		)
 	
-	if checkpoint < 1450 and position.y >= 1450 and not spawn_form_n[1]:
+	if checkpoint < 1420 and position.y >= 1420 and not spawn_form_n[1]:
 		spawn_form_n[1] = true
 		
 		_spawn_enemy_helper(
 			EnemyConfig.Type.FORM_N,
 			Vector2(GameState.screen_size.x / 2, -8.0)
 		)
+	
+	if checkpoint < 1490 and position.y >= 1490 and not spawn_form_n[2]:
+		spawn_form_n[2] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_N,
+			Vector2(GameState.screen_size.x / 2, -8.0)
+		)
+	
+	if checkpoint < 1560 and position.y >= 1560 and not spawn_form_n[3]:
+		spawn_form_n[3] = true
+		
+		_spawn_enemy_helper(
+			EnemyConfig.Type.FORM_N,
+			Vector2(GameState.screen_size.x / 2, -8.0)
+		)
+	
+	# MID-CHECKPOINT - 1575
