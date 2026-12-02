@@ -23,7 +23,8 @@ var is_dead: bool = false
 # FUNCTIONS
 
 func attack(pos: Vector2) -> void:
-	var enemy_bullet = ENEMY_BULLET.instantiate() as EnemyBullet
+	var enemy_bullet := ENEMY_BULLET.instantiate() as EnemyBullet
+	enemy_bullet.type = EnemyBullet.Type.MAIN
 	
 	if enemy_bullet == null:
 		return
@@ -34,9 +35,10 @@ func attack(pos: Vector2) -> void:
 	GameState.add_child_to_game_scene(enemy_bullet, "Extras")
 
 
-func attack2(pos) -> void:
+func attack_spread(pos) -> void:
 	for i in range(6):
-		var enemy_bullet = ENEMY_BULLET.instantiate() as EnemyBullet
+		var enemy_bullet := ENEMY_BULLET.instantiate() as EnemyBullet
+		enemy_bullet.type = EnemyBullet.Type.MAIN
 		
 		if enemy_bullet == null:
 			return
@@ -45,6 +47,17 @@ func attack2(pos) -> void:
 		enemy_bullet.destination = pos + Vector2(i * 50.0 - 100.0, 0.0)
 		
 		GameState.add_child_to_game_scene(enemy_bullet, "Extras")
+
+
+func attack_laser() -> void:
+	var enemy_bullet := ENEMY_BULLET.instantiate() as EnemyBullet
+	enemy_bullet.type = EnemyBullet.Type.LASER
+	
+	if enemy_bullet == null:
+		return
+	
+	GameState.add_child_to_game_scene(enemy_bullet, "Extras")
+	enemy_bullet.position = collision.global_position
 
 
 func x_distance_to_player() -> float:

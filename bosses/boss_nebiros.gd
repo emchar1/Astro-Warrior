@@ -112,4 +112,7 @@ func _on_attack_timer_timeout() -> void:
 	
 	for shield in shields:
 		if is_instance_valid(shield) and not shield.is_dead:
-			shield.attack(player.position)
+			if shield == shield5:
+				shield.attack_laser()
+			else:
+				shield.attack(player.position)

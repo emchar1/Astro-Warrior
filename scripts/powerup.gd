@@ -113,7 +113,7 @@ func _on_body_entered(body: Node2D) -> void:
 		
 		# Disable powerup
 		speed = 0.0
-		anim_sprite.hide()
+		hide()
 		set_deferred("monitoring", false)
 
 

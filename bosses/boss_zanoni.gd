@@ -124,4 +124,4 @@ func _on_attack_spread_timer_timeout() -> void:
 	
 	if is_instance_valid(shield5) and shield5.can_target \
 	and not shield5.is_dead:
-		shield5.attack2(player.position)
+		shield5.attack_spread(player.position)

@@ -11,10 +11,12 @@ shader_parameter/threshold = 0.2
 shader_parameter/smoothing = 0.05
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u3pco"]
+resource_local_to_scene = true
 atlas = ExtResource("3_02qb5")
 region = Rect2(88, 27, 6, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u3pco"]
+resource_local_to_scene = true
 size = Vector2(6, 6)
 
 [node name="EnemyBullet" type="Area2D" unique_id=234655606 groups=["enemy_bullet"]]
