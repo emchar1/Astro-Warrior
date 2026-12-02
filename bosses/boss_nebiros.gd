@@ -8,6 +8,7 @@ enum AttackPattern {
 }
 
 @onready var shields_nodes = $Hurtboxes
+@onready var attack_timer = $AttackTimer
 
 var shields: Array[BossShield] = []
 var selected_shield: BossShield
@@ -79,6 +80,22 @@ func _move(delta: float) -> void:
 			pass
 
 
+func _get_shield(num: int) -> BossShield:
+	var active_shield: BossShield
+	var possible_shields = shields.filter(
+		func(shield):
+			return is_instance_valid(shield) and not shield.is_dead \
+			and shield.shield_number == num
+	)
+	
+	if possible_shields.is_empty():
+		return
+	
+	active_shield = possible_shields[0] as BossShield
+	
+	return active_shield
+
+
 func _assign_selected_shield():
 	shields = shields.filter(
 		func(shield):
@@ -101,6 +118,7 @@ func _enable_shield5() -> void:
 	
 	if shield5 != null:
 		shield5.can_target = true
+		attack_timer.wait_time = 0.75
 
 
 func _on_player_position_changed(new_position: Vector2) -> void:
@@ -121,6 +139,29 @@ func _on_attack_timer_timeout() -> void:
 	for shield in shields:
 		if is_instance_valid(shield) and not shield.is_dead:
 			if shield.shield_number == 5:
-				shield.attack_laser(60.0)
+				if shield.can_target \
+				or attack_pattern == AttackPattern.ATTACK_5:
+					shield.attack_laser(60.0)
 			else:
-				shield.attack_laser(40.0)
+				if attack_pattern == AttackPattern.ATTACK_2_3 \
+				and (shield.shield_number == 2 or shield.shield_number == 3):
+					shield.attack_laser(30.0)
+				
+				if attack_pattern == AttackPattern.ATTACK_1_4 \
+				and (shield.shield_number == 1 or shield.shield_number == 4):
+					shield.attack_laser(40.0)
+	
+	_increment_attack_pattern()
+
+
+func _increment_attack_pattern() -> void:
+	attack_pattern = ((attack_pattern + 1) % AttackPattern.size()) \
+	as AttackPattern
+	
+	match attack_pattern:
+		AttackPattern.ATTACK_2_3:
+			if _get_shield(2) == null and _get_shield(3) == null:
+				attack_pattern = AttackPattern.ATTACK_1_4
+		AttackPattern.ATTACK_1_4:
+			if _get_shield(1) == null and _get_shield(4) == null:
+				attack_pattern = AttackPattern.ATTACK_5

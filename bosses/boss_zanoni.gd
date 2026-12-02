@@ -74,13 +74,19 @@ func _move(delta: float) -> void:
 
 
 func _enable_shield(num: int) -> void:
-	var shield_num = shields.filter(
+	var active_shield: BossShield
+	var possible_shields = shields.filter(
 		func(shield):
 			return is_instance_valid(shield) and shield.shield_number == num
-	)[0] as BossShield
+	)
 	
-	if shield_num != null:
-		shield_num.can_target = true
+	if possible_shields.is_empty():
+		return
+	
+	active_shield = possible_shields[0] as BossShield
+	
+	if active_shield != null:
+		active_shield.can_target = true
 
 
 func _enable_shield5() -> void:
