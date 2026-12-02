@@ -14,6 +14,7 @@ const ENEMY_BULLET = preload("res://scenes/enemy_bullet.tscn")
 @onready var collision = $CollisionShape2D
 @onready var audio_stream = $AudioStreamPlayer
 
+var player_position: Vector2
 var damage_tween: Tween
 var can_target: bool = true
 var is_dead: bool = false
@@ -44,6 +45,10 @@ func attack2(pos) -> void:
 		enemy_bullet.destination = pos + Vector2(i * 50.0 - 100.0, 0.0)
 		
 		GameState.add_child_to_game_scene(enemy_bullet, "Extras")
+
+
+func x_distance_to_player() -> float:
+	return collision.global_position.x - player_position.x
 
 
 func _damage(amount: float) -> void:

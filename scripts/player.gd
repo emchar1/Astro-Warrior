@@ -3,6 +3,7 @@ class_name Player
 
 # PROPERTIES
 
+signal position_changed(new_position: Vector2)
 signal did_die
 signal did_shoot
 
@@ -42,6 +43,8 @@ func _physics_process(_delta: float) -> void:
 	_read_movement()
 	
 	move_and_slide()
+	
+	position_changed.emit(position)
 
 
 func setup(_powerup_manager: PowerupManager) -> void:

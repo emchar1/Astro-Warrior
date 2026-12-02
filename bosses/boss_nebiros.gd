@@ -3,13 +3,11 @@ class_name BossNebiros
 
 # PROPERTIES
 
-@onready var shield1 = $Hurtboxes/BossShield
-@onready var shield2 = $Hurtboxes/BossShield2
-@onready var shield3 = $Hurtboxes/BossShield3
-@onready var shield4 = $Hurtboxes/BossShield4
+@onready var shields_nodes = $Hurtboxes
 @onready var shield5 = $Hurtboxes/BossShield5
 
-var dip_count: int = 0
+var shields: Array[BossShield] = []
+var selected_shield: BossShield
 
 
 # FUNCTIONS
@@ -20,17 +18,23 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	shield1.can_target = false
-	shield2.can_target = false
-	shield3.can_target = false
-	shield4.can_target = false
-	shield5.can_target = false
+	for node in shields_nodes.get_children():
+		if node is BossShield:
+			shields.append(node)
 	
-	shield1.did_die.connect(_enable_shield5)
-	shield2.did_die.connect(_enable_shield5)
-	shield3.did_die.connect(_enable_shield5)
-	shield4.did_die.connect(_enable_shield5)
-	shield5.did_die.connect(_die)
+	_assign_selected_shield()
+	
+	for shield in shields:
+		shield.can_target = false
+		shield.did_die.connect(_assign_selected_shield)
+		
+		if shield == shield5:
+			shield.did_die.connect(_die)
+		else:
+			shield.did_die.connect(_enable_shield5)
+	
+	if is_instance_valid(player):
+		player.position_changed.connect(_on_player_position_changed)
 
 
 func _move(delta: float) -> void:
@@ -46,46 +50,55 @@ func _move(delta: float) -> void:
 			if texture == null:
 				return
 			
-			var sprite_height = texture.region.size.y
-			var dir := position.direction_to(player.position)
+			var half_width = sprite.texture.region.size.x / 2
+			var dist_to_player = selected_shield.x_distance_to_player()
+			var direction = -sign(dist_to_player)
+			var left_inbounds = position.x > half_width or direction >= 0
+			var right_inbounds = position.x < GameState.screen_size.x \
+			- half_width or direction <= 0
 			
-			if position.y <= sprite_height / 2 + 2:
-				# Downward movement
-				if dip_count % 4 == 0 or dip_count % 4 == 3:
-					velocity.x = boss_config.speed * dir.x * 2
+			if abs(dist_to_player) > 1.0:
+				if left_inbounds and right_inbounds:
+					velocity.x = boss_config.speed * direction
 				else:
-					velocity.x = 0
-				
-				velocity.y = boss_config.speed
-			elif position.y >= sprite_height:
-				# Upward movement
-				velocity.y = -boss_config.speed
-				dip_count += 1
+					velocity.x = 0.0
+					_assign_selected_shield()
+			else:
+				velocity.x = 0.0
+				_assign_selected_shield()
 			
 			# Enable shield targeting
-			if is_instance_valid(shield1) and not shield1.can_target:
-				shield1.can_target = true
-			if is_instance_valid(shield2) and not shield2.can_target:
-				shield2.can_target = true
-			if is_instance_valid(shield3) and not shield3.can_target:
-				shield3.can_target = true
-			if is_instance_valid(shield4) and not shield4.can_target:
-				shield4.can_target = true
+			for shield in shields:
+				if is_instance_valid(shield) and not shield.can_target:
+					if shield != shield5:
+						shield.can_target = true
 		MoveType.ATTACK2:
 			pass
 
 
+func _assign_selected_shield():
+	shields = shields.filter(
+		func(shield):
+			return is_instance_valid(shield) and not shield.is_dead
+	)
+	
+	if not shields.is_empty():
+		selected_shield = shields.pick_random()
+
+
 func _enable_shield5() -> void:
-	if is_instance_valid(shield1) and not shield1.is_dead:
-		return
-	if is_instance_valid(shield2) and not shield2.is_dead:
-		return
-	if is_instance_valid(shield3) and not shield3.is_dead:
-		return
-	if is_instance_valid(shield4) and not shield4.is_dead:
-		return
+	for shield in shields:
+		if is_instance_valid(shield) and not shield.is_dead:
+			if shield != shield5:
+				return
 	
 	shield5.can_target = true
+
+
+func _on_player_position_changed(new_position: Vector2) -> void:
+	for shield in shields:
+		if is_instance_valid(shield) and not shield.is_dead:
+			shield.player_position = new_position
 
 
 # SIGNAL CALLBACK FUNCTIONS
@@ -97,13 +110,6 @@ func _on_attack_timer_timeout() -> void:
 	if move_type != MoveType.ATTACK1:
 		return
 	
-	if is_instance_valid(shield1) and not shield1.is_dead:
-		shield1.attack(player.position)
-	if is_instance_valid(shield2) and not shield2.is_dead:
-		shield2.attack(player.position)
-	if is_instance_valid(shield3) and not shield3.is_dead:
-		shield3.attack(player.position)
-	if is_instance_valid(shield4) and not shield4.is_dead:
-		shield4.attack(player.position)
-	if is_instance_valid(shield5) and not shield5.is_dead:
-		shield5.attack(player.position)
+	for shield in shields:
+		if is_instance_valid(shield) and not shield.is_dead:
+			shield.attack(player.position)
