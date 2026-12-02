@@ -116,6 +116,7 @@ shape = SubResource("CircleShape2D_h8uf7")
 rect = Rect2(-80, -40, 160, 80)
 
 [node name="AttackTimer" type="Timer" parent="." index="6" unique_id=727861581]
+wait_time = 0.75
 autostart = true
 
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
