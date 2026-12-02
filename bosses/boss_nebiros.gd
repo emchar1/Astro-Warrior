@@ -75,14 +75,6 @@ func _move(delta: float) -> void:
 			pass
 
 
-func _enable_shield3() -> void:
-	shield3.can_target = true
-
-
-func _enable_shield4() -> void:
-	shield4.can_target = true
-
-
 func _enable_shield5() -> void:
 	if is_instance_valid(shield1) and not shield1.is_dead:
 		return
@@ -115,15 +107,3 @@ func _on_attack_timer_timeout() -> void:
 		shield4.attack(player.position)
 	if is_instance_valid(shield5) and not shield5.is_dead:
 		shield5.attack(player.position)
-
-
-func _on_attack_spread_timer_timeout() -> void:
-	if not is_instance_valid(player):
-		return
-	
-	if move_type != MoveType.ATTACK1:
-		return
-	
-	if is_instance_valid(shield5) and shield5.can_target \
-	and not shield5.is_dead:
-		shield5.attack2(player.position)
