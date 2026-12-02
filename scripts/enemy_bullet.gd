@@ -18,11 +18,18 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	_move_past_destination(delta)
+
+
+func _move_past_destination(delta: float) -> void:
 	# Proceeds past destination
 	position += direction * speed * delta
-	
+
+
+# Unused - Makes bullet stop at player, which looks awkward.
+func _move_toward_destination(delta: float) -> void:
 	# Stops at destination
-	#position = position.move_toward(destination, speed * delta)
+	position = position.move_toward(destination, speed * delta)
 
 
 # SIGNAL CALLBACK FUNCTIONS
