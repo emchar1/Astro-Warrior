@@ -29,8 +29,8 @@ func attack(pos: Vector2) -> void:
 	if enemy_bullet == null:
 		return
 	
-	enemy_bullet.position = collision.global_position
 	enemy_bullet.destination = pos
+	enemy_bullet.position = collision.global_position
 	
 	GameState.add_child_to_game_scene(enemy_bullet, "Extras")
 
@@ -43,8 +43,8 @@ func attack_spread(pos) -> void:
 		if enemy_bullet == null:
 			return
 		
-		enemy_bullet.position = collision.global_position
 		enemy_bullet.destination = pos + Vector2(i * 50.0 - 100.0, 0.0)
+		enemy_bullet.position = collision.global_position
 		
 		GameState.add_child_to_game_scene(enemy_bullet, "Extras")
 
@@ -56,8 +56,8 @@ func attack_laser() -> void:
 	if enemy_bullet == null:
 		return
 	
-	GameState.add_child_to_game_scene(enemy_bullet, "Extras")
 	enemy_bullet.position = collision.global_position
+	GameState.add_child_to_game_scene(enemy_bullet, "Extras")
 
 
 func x_distance_to_player() -> float:
