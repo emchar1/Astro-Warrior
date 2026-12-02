@@ -2,6 +2,121 @@
 
 [ext_resource type="PackedScene" uid="uid://b52uklps2pktk" path="res://bosses/boss.tscn" id="1_18wbl"]
 [ext_resource type="Script" uid="uid://bfkt6j52ay7w4" path="res://bosses/boss_nebiros.gd" id="2_xq4l7"]
+[ext_resource type="Texture2D" uid="uid://cajnsqip8l0ig" path="res://assets/images/nebiros.png" id="3_okya0"]
+[ext_resource type="PackedScene" uid="uid://bwnem4je5qbdj" path="res://bosses/boss_shield.tscn" id="4_4488t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7cwb"]
+atlas = ExtResource("3_okya0")
+region = Rect2(0, 0, 160, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4488t"]
+size = Vector2(80, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okya0"]
+size = Vector2(80, 40)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xeqld"]
+radius = 20.0
+height = 60.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ej8v"]
+atlas = ExtResource("3_okya0")
+region = Rect2(160, 0, 160, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4488t"]
+atlas = ExtResource("3_okya0")
+region = Rect2(320, 0, 160, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcryt"]
+atlas = ExtResource("3_okya0")
+region = Rect2(640, 0, 160, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk3mt"]
+atlas = ExtResource("3_okya0")
+region = Rect2(800, 0, 160, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn7wo"]
+atlas = ExtResource("3_okya0")
+region = Rect2(480, 0, 160, 80)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h8uf7"]
+radius = 12.0
 
 [node name="BossNebiros" unique_id=1796992530 instance=ExtResource("1_18wbl")]
 script = ExtResource("2_xq4l7")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1242889091]
+texture = SubResource("AtlasTexture_q7cwb")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1344389637]
+position = Vector2(-40, -20)
+rotation = 0.5235988
+shape = SubResource("RectangleShape2D_4488t")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="2" unique_id=1818936829]
+position = Vector2(40, -20)
+rotation = -0.5235988
+shape = SubResource("RectangleShape2D_okya0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." index="3" unique_id=1906597488]
+shape = SubResource("CapsuleShape2D_xeqld")
+
+[node name="BossShield" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="0" unique_id=864506270 instance=ExtResource("4_4488t")]
+hp = 35.0
+
+[node name="Sprite2D" parent="Hurtboxes/BossShield" index="0" unique_id=2112120141]
+texture = SubResource("AtlasTexture_6ej8v")
+
+[node name="CollisionShape2D" parent="Hurtboxes/BossShield" index="1" unique_id=1813738783]
+position = Vector2(-48, -25)
+
+[node name="BossShield2" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="1" unique_id=632441348 instance=ExtResource("4_4488t")]
+hp = 40.0
+
+[node name="Sprite2D" parent="Hurtboxes/BossShield2" index="0" unique_id=2112120141]
+texture = SubResource("AtlasTexture_4488t")
+
+[node name="CollisionShape2D" parent="Hurtboxes/BossShield2" index="1" unique_id=1813738783]
+position = Vector2(-28, -1)
+
+[node name="BossShield3" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="2" unique_id=397332858 instance=ExtResource("4_4488t")]
+hp = 40.0
+
+[node name="Sprite2D" parent="Hurtboxes/BossShield3" index="0" unique_id=2112120141]
+texture = SubResource("AtlasTexture_bcryt")
+
+[node name="CollisionShape2D" parent="Hurtboxes/BossShield3" index="1" unique_id=1813738783]
+position = Vector2(28, -1)
+
+[node name="BossShield4" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="3" unique_id=1976716533 instance=ExtResource("4_4488t")]
+hp = 35.0
+
+[node name="Sprite2D" parent="Hurtboxes/BossShield4" index="0" unique_id=2112120141]
+texture = SubResource("AtlasTexture_dk3mt")
+
+[node name="CollisionShape2D" parent="Hurtboxes/BossShield4" index="1" unique_id=1813738783]
+position = Vector2(48, -25)
+
+[node name="BossShield5" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="4" unique_id=942845994 instance=ExtResource("4_4488t")]
+hp = 75.0
+
+[node name="Sprite2D" parent="Hurtboxes/BossShield5" index="0" unique_id=2112120141]
+texture = SubResource("AtlasTexture_kn7wo")
+
+[node name="CollisionShape2D" parent="Hurtboxes/BossShield5" index="1" unique_id=1813738783]
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_h8uf7")
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="5" unique_id=1803272405]
+rect = Rect2(-80, -40, 160, 80)
+
+[node name="AttackTimer" type="Timer" parent="." index="6" unique_id=727861581]
+autostart = true
+
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+
+[editable path="Hurtboxes/BossShield"]
+[editable path="Hurtboxes/BossShield2"]
+[editable path="Hurtboxes/BossShield3"]
+[editable path="Hurtboxes/BossShield4"]
+[editable path="Hurtboxes/BossShield5"]

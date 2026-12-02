@@ -203,9 +203,12 @@ func _spawn_boss_helper(type: BossConfig.Type) -> void:
 		BossConfig.Type.ZANONI:
 			boss_class = BossZanoni.new()
 		BossConfig.Type.NEBIROS:
-			pass
+			boss_class = BossNebiros.new()
 		BossConfig.Type.BELZEBUL:
 			pass
+		_:
+			push_error("Missing type: LevelBase.spawn_boss_helper(): ", type)
+			return
 	
 	boss = boss_class.scene.instantiate() as Boss
 	boss.player = player

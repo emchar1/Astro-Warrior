@@ -477,5 +477,5 @@ func _spawn_enemies() -> void:
 	# BOSS FIGHT
 	if position.y >= boss_fight and not did_trigger_boss:
 		did_trigger_boss = true
-		_spawn_boss_helper(BossConfig.Type.ZANONI)
+		_spawn_boss_helper(BossConfig.Type.NEBIROS)
 		boss_triggered.emit()
