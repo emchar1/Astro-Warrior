@@ -3,13 +3,10 @@ class_name BossZanoni
 
 # PROPERTIES
 
-@onready var shield1 = $Hurtboxes/BossShield
-@onready var shield2 = $Hurtboxes/BossShield2
-@onready var shield3 = $Hurtboxes/BossShield3
-@onready var shield4 = $Hurtboxes/BossShield4
-@onready var shield5 = $Hurtboxes/BossShield5
+@onready var shield_nodes = $Hurtboxes
 @onready var attack_timer = $AttackTimer
 
+var shields: Array[BossShield] = []
 var dip_count: int = 0
 
 
@@ -21,17 +18,21 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	shield1.can_target = false
-	shield2.can_target = false
-	shield3.can_target = false
-	shield4.can_target = false
-	shield5.can_target = false
-	
-	shield1.did_die.connect(_enable_shield3)
-	shield2.did_die.connect(_enable_shield4)
-	shield3.did_die.connect(_enable_shield5)
-	shield4.did_die.connect(_enable_shield5)
-	shield5.did_die.connect(_die)
+	for node in shield_nodes.get_children():
+		if node is BossShield:
+			node.can_target = false
+			
+			match node.shield_number:
+				1:
+					node.did_die.connect(_enable_shield.bind(3))
+				2:
+					node.did_die.connect(_enable_shield.bind(4))
+				3, 4:
+					node.did_die.connect(_enable_shield5)
+				5:
+					node.did_die.connect(_die)
+			
+			shields.append(node)
 
 
 func _move(delta: float) -> void:
@@ -64,31 +65,33 @@ func _move(delta: float) -> void:
 				dip_count += 1
 			
 			# Enable shield targeting
-			if is_instance_valid(shield1) and not shield1.can_target:
-				shield1.can_target = true
-			if is_instance_valid(shield2) and not shield2.can_target:
-				shield2.can_target = true
+			for shield in shields:
+				if is_instance_valid(shield) and not shield.can_target \
+				and (shield.shield_number == 1 or shield.shield_number == 2):
+					shield.can_target = true
 		MoveType.ATTACK2:
 			pass
 
 
-func _enable_shield3() -> void:
-	shield3.can_target = true
-
-
-func _enable_shield4() -> void:
-	shield4.can_target = true
+func _enable_shield(num: int) -> void:
+	var shield_num = shields.filter(
+		func(shield):
+			return is_instance_valid(shield) and shield.shield_number == num
+	)[0] as BossShield
+	
+	if shield_num != null:
+		shield_num.can_target = true
 
 
 func _enable_shield5() -> void:
-	if is_instance_valid(shield1) and not shield1.is_dead:
-		return
-	if is_instance_valid(shield2) and not shield2.is_dead:
-		return
-	if is_instance_valid(shield3) and not shield3.is_dead:
-		return
-	if is_instance_valid(shield4) and not shield4.is_dead:
-		return
+	var shield5: BossShield
+	
+	for shield in shields:
+		if is_instance_valid(shield) and not shield.is_dead:
+			if shield.shield_number != 5:
+				return
+			
+			shield5 = shield
 	
 	shield5.can_target = true
 	attack_timer.wait_time = 0.5
@@ -103,16 +106,9 @@ func _on_attack_timer_timeout() -> void:
 	if move_type != MoveType.ATTACK1:
 		return
 	
-	if is_instance_valid(shield1) and not shield1.is_dead:
-		shield1.attack(player.position)
-	if is_instance_valid(shield2) and not shield2.is_dead:
-		shield2.attack(player.position)
-	if is_instance_valid(shield3) and not shield3.is_dead:
-		shield3.attack(player.position)
-	if is_instance_valid(shield4) and not shield4.is_dead:
-		shield4.attack(player.position)
-	if is_instance_valid(shield5) and not shield5.is_dead:
-		shield5.attack(player.position)
+	for shield in shields:
+		if is_instance_valid(shield) and not shield.is_dead:
+			shield.attack(player.position)
 
 
 func _on_attack_spread_timer_timeout() -> void:
@@ -122,6 +118,7 @@ func _on_attack_spread_timer_timeout() -> void:
 	if move_type != MoveType.ATTACK1:
 		return
 	
-	if is_instance_valid(shield5) and shield5.can_target \
-	and not shield5.is_dead:
-		shield5.attack_spread(player.position)
+	for shield in shields:
+		if is_instance_valid(shield) and not shield.is_dead \
+		and shield.can_target and shield.shield_number == 5:
+			shield.attack_spread(player.position)

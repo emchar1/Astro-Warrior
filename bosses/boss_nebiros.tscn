@@ -62,6 +62,7 @@ shape = SubResource("RectangleShape2D_okya0")
 shape = SubResource("CapsuleShape2D_xeqld")
 
 [node name="BossShield" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="0" unique_id=864506270 instance=ExtResource("4_4488t")]
+shield_number = 1
 hp = 35.0
 
 [node name="Sprite2D" parent="Hurtboxes/BossShield" index="0" unique_id=2112120141]
@@ -71,6 +72,7 @@ texture = SubResource("AtlasTexture_6ej8v")
 position = Vector2(-48, -25)
 
 [node name="BossShield2" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="1" unique_id=632441348 instance=ExtResource("4_4488t")]
+shield_number = 2
 hp = 40.0
 
 [node name="Sprite2D" parent="Hurtboxes/BossShield2" index="0" unique_id=2112120141]
@@ -80,6 +82,7 @@ texture = SubResource("AtlasTexture_4488t")
 position = Vector2(-28, -1)
 
 [node name="BossShield3" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="2" unique_id=397332858 instance=ExtResource("4_4488t")]
+shield_number = 3
 hp = 40.0
 
 [node name="Sprite2D" parent="Hurtboxes/BossShield3" index="0" unique_id=2112120141]
@@ -89,6 +92,7 @@ texture = SubResource("AtlasTexture_bcryt")
 position = Vector2(28, -1)
 
 [node name="BossShield4" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="3" unique_id=1976716533 instance=ExtResource("4_4488t")]
+shield_number = 4
 hp = 35.0
 
 [node name="Sprite2D" parent="Hurtboxes/BossShield4" index="0" unique_id=2112120141]
@@ -98,6 +102,7 @@ texture = SubResource("AtlasTexture_dk3mt")
 position = Vector2(48, -25)
 
 [node name="BossShield5" parent="Hurtboxes" parent_id_path=PackedInt32Array(1881352908) index="4" unique_id=942845994 instance=ExtResource("4_4488t")]
+shield_number = 5
 hp = 75.0
 
 [node name="Sprite2D" parent="Hurtboxes/BossShield5" index="0" unique_id=2112120141]

@@ -3,11 +3,15 @@ class_name BossNebiros
 
 # PROPERTIES
 
+enum AttackPattern { 
+	ATTACK_5, ATTACK_2_3, ATTACK_1_4
+}
+
 @onready var shields_nodes = $Hurtboxes
-@onready var shield5 = $Hurtboxes/BossShield5
 
 var shields: Array[BossShield] = []
 var selected_shield: BossShield
+var attack_pattern: AttackPattern = AttackPattern.ATTACK_5
 
 
 # FUNCTIONS
@@ -20,18 +24,17 @@ func _init() -> void:
 func _ready() -> void:
 	for node in shields_nodes.get_children():
 		if node is BossShield:
+			node.can_target = false
+			node.did_die.connect(_assign_selected_shield)
+			
+			if node.shield_number == 5:
+				node.did_die.connect(_die)
+			else:
+				node.did_die.connect(_enable_shield5)
+			
 			shields.append(node)
 	
 	_assign_selected_shield()
-	
-	for shield in shields:
-		shield.can_target = false
-		shield.did_die.connect(_assign_selected_shield)
-		
-		if shield == shield5:
-			shield.did_die.connect(_die)
-		else:
-			shield.did_die.connect(_enable_shield5)
 	
 	if is_instance_valid(player):
 		player.position_changed.connect(_on_player_position_changed)
@@ -70,7 +73,7 @@ func _move(delta: float) -> void:
 			# Enable shield targeting
 			for shield in shields:
 				if is_instance_valid(shield) and not shield.can_target:
-					if shield != shield5:
+					if shield.shield_number != 5:
 						shield.can_target = true
 		MoveType.ATTACK2:
 			pass
@@ -87,12 +90,17 @@ func _assign_selected_shield():
 
 
 func _enable_shield5() -> void:
+	var shield5: BossShield
+	
 	for shield in shields:
 		if is_instance_valid(shield) and not shield.is_dead:
-			if shield != shield5:
+			if shield.shield_number != 5:
 				return
+			
+			shield5 = shield
 	
-	shield5.can_target = true
+	if shield5 != null:
+		shield5.can_target = true
 
 
 func _on_player_position_changed(new_position: Vector2) -> void:
@@ -112,7 +120,7 @@ func _on_attack_timer_timeout() -> void:
 	
 	for shield in shields:
 		if is_instance_valid(shield) and not shield.is_dead:
-			if shield == shield5:
-				shield.attack_laser()
+			if shield.shield_number == 5:
+				shield.attack_laser(60.0)
 			else:
-				shield.attack(player.position)
+				shield.attack_laser(40.0)

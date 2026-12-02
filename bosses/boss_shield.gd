@@ -8,6 +8,7 @@ signal did_die
 const EXPLOSION_SCENE = preload("res://scenes/explosion.tscn")
 const ENEMY_BULLET = preload("res://scenes/enemy_bullet.tscn")
 
+@export var shield_number: int
 @export var hp: float = 1.0
 
 @onready var sprite = $Sprite2D
@@ -49,14 +50,14 @@ func attack_spread(pos) -> void:
 		GameState.add_child_to_game_scene(enemy_bullet, "Extras")
 
 
-func attack_laser() -> void:
+func attack_laser(y_offset: float = 0.0) -> void:
 	var enemy_bullet := ENEMY_BULLET.instantiate() as EnemyBullet
 	enemy_bullet.type = EnemyBullet.Type.LASER
 	
 	if enemy_bullet == null:
 		return
 	
-	enemy_bullet.position = collision.global_position
+	enemy_bullet.position = collision.global_position + Vector2(0.0, y_offset)
 	GameState.add_child_to_game_scene(enemy_bullet, "Extras")
 
 
