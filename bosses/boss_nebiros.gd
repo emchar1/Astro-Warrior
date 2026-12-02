@@ -136,6 +136,8 @@ func _on_attack_timer_timeout() -> void:
 	if move_type != MoveType.ATTACK1:
 		return
 	
+	_increment_attack_pattern()
+	
 	for shield in shields:
 		if is_instance_valid(shield) and not shield.is_dead:
 			if shield.shield_number == 5:
@@ -150,8 +152,6 @@ func _on_attack_timer_timeout() -> void:
 				if attack_pattern == AttackPattern.ATTACK_1_4 \
 				and (shield.shield_number == 1 or shield.shield_number == 4):
 					shield.attack_laser(40.0)
-	
-	_increment_attack_pattern()
 
 
 func _increment_attack_pattern() -> void:
