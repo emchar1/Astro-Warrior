@@ -2,7 +2,7 @@ extends Node
 
 # PROPERTIES
 
-const STARTING_LIVES = 2
+const STARTING_LIVES = 3
 const MIN_SPEED = 80.0
 const EXTRA_LIVES_SFX = preload("res://assets/sounds/unused.ogg")
 
