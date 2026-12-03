@@ -21,6 +21,7 @@ var config: BossConfig
 
 var boss_config: BossConfig
 var player: Player
+var flash_white_tween: Tween
 var move_type: MoveType = MoveType.ENTER
 var is_dead: bool = false
 
@@ -34,7 +35,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	_move(delta)
+	move(delta)
 	
 	move_and_slide()
 
@@ -45,7 +46,7 @@ func setup() -> void:
 
 # HELPER FUNCTIONS
 
-func _move(_delta: float) -> void:
+func move(_delta: float) -> void:
 	# You should override this function with specific enemy move implementation
 	match move_type:
 		MoveType.ENTER:
@@ -67,17 +68,38 @@ func _move(_delta: float) -> void:
 				move_type = MoveType.ATTACK1
 				did_begin_fight.emit()
 		MoveType.DIE:
-			velocity = Vector2(-20.0, 20.0)
+			var death_drop := 20.0
+			
+			velocity = Vector2(sign(velocity.x) * death_drop, death_drop)
 		MoveType.ESCAPE:
 			velocity.y = 1000.0
 
 
-func _die() -> void:
+func flash_white() -> void:
+	if flash_white_tween:
+		flash_white_tween.kill()
+	
+	sprite.material.set_shader_parameter("flash_amount", 0.85)
+	
+	flash_white_tween = create_tween()
+	flash_white_tween.tween_property(
+		sprite.material,
+		"shader_parameter/flash_amount", 0.0, 0.15
+	)
+
+
+func die() -> void:
 	if is_dead:
 		return
 	
 	is_dead = true
 	
+	# Reset and remove shader
+	if flash_white_tween:
+		flash_white_tween.kill()
+	sprite.material = null
+	
+	#Begin die process
 	did_request_screen_shake.emit(0.5)
 	set_collision_layer_value(2, 0)
 	move_type = MoveType.DIE

@@ -3,6 +3,7 @@ class_name BossShield
 
 # PROPERTIES
 
+signal did_damage
 signal did_die
 
 const EXPLOSION_SCENE = preload("res://scenes/explosion.tscn")
@@ -72,6 +73,7 @@ func _damage(amount: float) -> void:
 	hp -= amount
 	sprite.modulate = Color.RED
 	audio_stream.play()
+	did_damage.emit()
 	
 	if damage_tween:
 		damage_tween.kill()

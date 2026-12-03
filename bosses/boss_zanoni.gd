@@ -30,13 +30,14 @@ func _ready() -> void:
 				3, 4:
 					node.did_die.connect(_enable_shield5)
 				5:
-					node.did_die.connect(_die)
+					node.did_damage.connect(flash_white)
+					node.did_die.connect(die)
 			
 			shields.append(node)
 
 
-func _move(delta: float) -> void:
-	super._move(delta)
+func move(delta: float) -> void:
+	super.move(delta)
 	
 	match move_type:
 		MoveType.ATTACK1:

@@ -30,7 +30,8 @@ func _ready() -> void:
 			node.did_die.connect(_assign_selected_shield)
 			
 			if node.shield_number == 5:
-				node.did_die.connect(_die)
+				node.did_damage.connect(flash_white)
+				node.did_die.connect(die)
 			else:
 				node.did_die.connect(_enable_shield5)
 			
@@ -42,8 +43,8 @@ func _ready() -> void:
 		player.position_changed.connect(_on_player_position_changed)
 
 
-func _move(delta: float) -> void:
-	super._move(delta)
+func move(delta: float) -> void:
+	super.move(delta)
 	
 	match move_type:
 		MoveType.ATTACK1:
