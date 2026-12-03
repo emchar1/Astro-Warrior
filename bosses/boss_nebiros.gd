@@ -87,6 +87,7 @@ func _move(delta: float) -> void:
 					boss_config.speed * sign(dir.x)
 				)
 		MoveType.ATTACK2:
+			var lr_margin := 32.0
 			var drop_limit := 20.0
 			
 			if position.y > sprite.texture.region.size.y / 2 + drop_limit:
@@ -94,10 +95,9 @@ func _move(delta: float) -> void:
 			elif position.y < sprite.texture.region.size.y / 2:
 				velocity.y = boss_config.speed * 2
 			
-			if position.x < sprite.texture.region.size.x / 4:
+			if position.x < lr_margin:
 				velocity.x = boss_config.speed
-			elif position.x > GameState.screen_size.x \
-			- sprite.texture.region.size.x / 4:
+			elif position.x > GameState.screen_size.x - lr_margin:
 				velocity.x = -boss_config.speed
 
 
@@ -140,7 +140,7 @@ func _enable_shield5() -> void:
 	if shield5 != null:
 		final_shield = true
 		shield5.can_target = true
-		attack_timer.wait_time = 0.5
+		attack_timer.wait_time = 0.35
 
 
 func _on_player_position_changed(new_position: Vector2) -> void:
