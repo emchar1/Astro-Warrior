@@ -11,7 +11,7 @@ const TITLE_SCENE = preload("res://scenes/title.tscn")
 const GAME_SCENE = preload("res://scenes/game_scene.tscn")
 
 @onready var godot_scene = $Godot
-@onready var crt_overlay = $CanvasLayer
+@onready var crt_overlay = $CRTOverlay
 
 var title_scene: Node2D
 var current_scene: Scene

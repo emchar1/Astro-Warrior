@@ -26,10 +26,10 @@ script = ExtResource("1_sugp2")
 
 [node name="Godot" parent="." unique_id=1293269790 instance=ExtResource("2_jyhfs")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=113334314]
+[node name="CRTOverlay" type="CanvasLayer" parent="." unique_id=113334314]
 layer = 10
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=277713631]
+[node name="ColorRect" type="ColorRect" parent="CRTOverlay" unique_id=277713631]
 material = SubResource("ShaderMaterial_lb7rc")
 anchors_preset = 15
 anchor_right = 1.0
