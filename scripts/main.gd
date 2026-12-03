@@ -11,8 +11,9 @@ const TITLE_SCENE = preload("res://scenes/title.tscn")
 const GAME_SCENE = preload("res://scenes/game_scene.tscn")
 
 @onready var godot_scene = $Godot
-var title_scene: Node2D
+@onready var crt_overlay = $CanvasLayer
 
+var title_scene: Node2D
 var current_scene: Scene
 
 
@@ -25,10 +26,10 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if current_scene != Scene.TITLE:
-		return
+	if event.is_action_pressed("toggle_crt"):
+		crt_overlay.visible = !crt_overlay.visible
 	
-	if event.is_action_pressed("ui_accept"):
+	if current_scene == Scene.TITLE and event.is_action_pressed("ui_accept"):
 		if title_scene != null:
 			var game_scene = GAME_SCENE.instantiate()
 			_swap_scene(title_scene, game_scene)
