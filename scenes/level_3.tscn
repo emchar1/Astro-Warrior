@@ -8,6 +8,9 @@ level_number = 3
 level_name = "NEBULA"
 boss_name = "BELZEBUL"
 
+[node name="Starfield" parent="." index="1" unique_id=40263792]
+colors = Array[Color]([Color(1, 0, 0, 1), Color(0.6117647, 0, 0, 1), Color(0.36078432, 0, 0, 1), Color(1, 0.36078432, 0.36078432, 1)])
+
 [node name="LoopAudioStreamPlayer" parent="." index="7" unique_id=510582355]
 stream = ExtResource("2_uwxec")
 parameters/looping = true
