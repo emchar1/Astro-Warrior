@@ -13,6 +13,7 @@ enum AttackPattern {
 var shields: Array[BossShield] = []
 var selected_shield: BossShield
 var attack_pattern: AttackPattern = AttackPattern.ATTACK_5
+var final_shield: bool = false
 
 
 # FUNCTIONS
@@ -54,7 +55,7 @@ func _move(delta: float) -> void:
 			if texture == null:
 				return
 			
-			var half_width = sprite.texture.region.size.x / 2
+			var half_width = sprite.texture.region.size.x / 4
 			var dist_to_player = selected_shield.x_distance_to_player()
 			var direction = -sign(dist_to_player)
 			var left_inbounds = position.x > half_width or direction >= 0
@@ -76,8 +77,28 @@ func _move(delta: float) -> void:
 				if is_instance_valid(shield) and not shield.can_target:
 					if shield.shield_number != 5:
 						shield.can_target = true
+			
+			if final_shield:
+				var dir := position.direction_to(player.position)
+				
+				move_type = MoveType.ATTACK2
+				velocity = Vector2(
+					boss_config.speed,
+					boss_config.speed * sign(dir.x)
+				)
 		MoveType.ATTACK2:
-			pass
+			var drop_limit := 20.0
+			
+			if position.y > sprite.texture.region.size.y / 2 + drop_limit:
+				velocity.y = -boss_config.speed * 0.5
+			elif position.y < sprite.texture.region.size.y / 2:
+				velocity.y = boss_config.speed * 2
+			
+			if position.x < sprite.texture.region.size.x / 4:
+				velocity.x = boss_config.speed
+			elif position.x > GameState.screen_size.x \
+			- sprite.texture.region.size.x / 4:
+				velocity.x = -boss_config.speed
 
 
 func _get_shield(num: int) -> BossShield:
@@ -117,8 +138,9 @@ func _enable_shield5() -> void:
 			shield5 = shield
 	
 	if shield5 != null:
+		final_shield = true
 		shield5.can_target = true
-		attack_timer.wait_time = 0.75
+		attack_timer.wait_time = 0.5
 
 
 func _on_player_position_changed(new_position: Vector2) -> void:
@@ -133,7 +155,7 @@ func _on_attack_timer_timeout() -> void:
 	if not is_instance_valid(player):
 		return
 	
-	if move_type != MoveType.ATTACK1:
+	if move_type != MoveType.ATTACK1 and move_type != MoveType.ATTACK2:
 		return
 	
 	_increment_attack_pattern()
