@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://dhxrynb57r5xh" path="res://assets/shaders/flash_white.gdshader" id="2_50ds4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oc0wh"]
+resource_local_to_scene = true
 shader = ExtResource("2_50ds4")
 shader_parameter/flash_amount = 0.0
 
