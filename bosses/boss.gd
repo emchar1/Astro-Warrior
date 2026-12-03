@@ -67,7 +67,7 @@ func _move(_delta: float) -> void:
 				move_type = MoveType.ATTACK1
 				did_begin_fight.emit()
 		MoveType.DIE:
-			velocity = Vector2.ZERO
+			velocity = Vector2(-20.0, 20.0)
 		MoveType.ESCAPE:
 			velocity.y = 1000.0
 
